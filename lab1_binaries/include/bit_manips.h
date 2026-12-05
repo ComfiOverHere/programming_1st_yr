@@ -4,9 +4,10 @@
  #include <bit>
  #include <string>
  #include <array>
+ #include <type_traits>
 
 
- //template <typename T> //это более простая реализация, не оч работает с плавающей точкой
+//template <typename T> //это более простая реализация, не оч работает с плавающей точкой
 //std::string get_bits(T num) {
 //    std::bitset<sizeof(T) * 8> bits_indir(std::abs(num)); //отрицательное число в обратном коде
 //                                                          //легче взять по модулю и поставить старший бит в минус
@@ -21,73 +22,81 @@
 
 
 template <typename T>
-std::string get_bits(T num) { //переводит перему в строку битов для удобства восприятия и работы
-    auto bytes = std::bit_cast<std::array<char, sizeof(T)>> (num); //бит_каст - делает массив битов, при этом не меняет битового представления
-                                                                   //(тип перевели, биты остались)
-                                                                   //НО: НАДО, чтобы размеры типов To и From совпадали, иначе не сработает, отсюда auto
-    std::string res;
-    for (int i = sizeof(T); i > 0; i--) { //темплейт, тип мб любой -> считываем по байтам
-        res+= std::bitset<8>(bytes[i - 1]).to_string();
+std::bitset<sizeof(T) * 8> get_bits(T num) { //переводит перему в строку битов для удобства восприятия и работы
+    std::array<unsigned char, sizeof(T)> bytes = std::bit_cast<std::array<unsigned char, sizeof(T)>> (num); //бит_каст - реинтерпретирует биты в новый тип, не меняя их
+                                                                                                  //НО: НАДО, чтобы размеры типов To и From совпадали, иначе не сработает, отсюда auto
+    std::bitset<sizeof(T) * 8> bits; //пос-ть битов, младший справа
+    for (unsigned long long i = 0; i < sizeof(T); i++) { //темплейт, тип мб любой -> считываем по байтам
+        for (int j = 0; j < 8; j++) {
+            bits[i * 8 + j] = (bytes[i] >> j) & 1; //сдвигом делаем бит младшим и обнуляем остальное маской 00000001
+        }
     }
 
-    return res;
+    return bits;
 }
 
 
-std::string and_bit(std::string num_bits, int bit_num, bool val) { //AND конкретного бита
-    bool bit = num_bits[num_bits.size() - 1 - bit_num] == '1';
+template <size_t N>
+std::bitset<N> and_bit(std::bitset<N> bits, int num, bool val) { //AND конкретного бита
+    bits[num] = bits[num] & val;
 
-    num_bits[num_bits.size() - 1 - bit_num] = (bit & val) ? '1' : '0';
-
-    return num_bits;
+    return bits;
 }
 
+template <size_t N>
+std::bitset<N> or_bit(std::bitset<N> bits, int num, bool val) { //OR конкретного бита
+    bits[num] = bits[num] | val;
 
-std::string or_bit(std::string num_bits, int bit_num, bool val) { //OR конкретного бита
-    bool bit = num_bits[num_bits.size() - 1 - bit_num] == '1';
-
-    num_bits[num_bits.size() - 1 - bit_num] = (bit | val) ? '1' : '0';
-
-    return num_bits;
+    return bits;
 }
 
-
-std::string xor_bit(std::string num_bits, int bit_num, bool val) { //XOR конкретного бита
-    bool bit = num_bits[num_bits.size() - 1 - bit_num] == '1';
-
-    num_bits[num_bits.size() - 1 - bit_num] = (bit ^ val) ? '1' : '0';
-
-    return num_bits;
-}
-
-
-std::string set_bit(std::string bits, int bit_num) {
-    bits[bits.size() - 1 - bit_num] = '1';
+template <size_t N>
+std::bitset<N> xor_bit(std::bitset<N> bits, int num, bool val) { //XOR конкретного бита
+    bits[num] = bits[num] ^ val;
 
     return bits;
 }
 
 
-std::string reset_bit(std::string bits, int bit_num) {
-    bits[bits.size() - 1 - bit_num] = '0';
+template <size_t N>
+std::bitset<N> set_bit(std::bitset<N> bits, int num) {
+    std::bitset<N> mask = std::bitset<N>(1) << num;
+    
+    bits|= mask;
+
+    return bits;
+}
+
+template <size_t N>
+std::bitset<N> reset_bit(std::bitset<N> bits, int num) {
+    std::bitset<N> mask = ~(std::bitset<N>(1) << num);
+
+    bits&= mask;
+
+    return bits;
+}
+
+template <size_t N>
+std::bitset<N> toggle_bit(std::bitset<N> bits, int num) {
+    std::bitset<N> mask = std::bitset<N>(1) << num;
+
+    bits^= mask;
 
     return bits;
 }
 
 
-std::string toggle_bit(std::string bits, int bit_num) {
-    bits[bits.size() - bit_num - 1] = (bits[bits.size() - bit_num - 1] == '0') ? '1' : '0';
+template <typename T, size_t N>
+std::bitset<N> invert_bits(std::bitset<N> bits, T num) {
+    std::bitset<N> mask = ~std::bitset<N>();
 
-    return bits;
-}
-
-
-std::string invert_bits(std::string src) {
-    for (int i = 0; i < src.size(); i++) {
-        src[i] = (src[i] == '0') ? '1' : '0';
+    if (std::is_signed_v<T>) {
+        mask>>= 1;
     }
 
-    return src;
+    bits^= mask;
+
+    return bits;
 }
 
 //template <typename T> 

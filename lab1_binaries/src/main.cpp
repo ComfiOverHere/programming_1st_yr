@@ -1,11 +1,14 @@
+#include <limits>
+#include <locale> //крч надоело бодаться с кодировкой
+
 #include "bit_manips.h"
 #include "prints.h"
-
-#include <limits>
 
 //====================================================================================================================================================================
 
 int main() {
+
+    std::setlocale(LC_ALL, "ru_RU.UTF-8"); //для норм вывода в консоль кириллицы
 
     //1. Вывести размеры типов в байтах: bool, char, short int, int, long int, float, double, long double (где применимо).
     print_sizes();
@@ -16,13 +19,14 @@ int main() {
     int int1 = 666;
     int int2 = -666;
 
-    std::string bits_i1 = get_bits(int1);
-    std::string bits_i2 = get_bits(int2);
+    std::bitset<sizeof(int) * 8> bits_i1 = get_bits(int1);
+    std::bitset<sizeof(int) * 8> bits_i2 = get_bits(int2);
 
-    std::cout << "Вывод целых чисел в бинарном виде (прямой код):\n";
+    std::cout << "Вывод целых чисел в бинарном виде (доп. код):\n";
     print_int_bin(bits_i1, int1);
     print_int_bin(bits_i2, int2);
-    std::cout << std::endl;
+    std::cout << "Примечание: для перевода отрицательных чисел из доп. кода в прямой вычитаем 1 и инверсируем все биты, кроме знакового.\n"
+    << "Доп. код положительных чисел равен их прямому коду.\n" << std::endl;
 //====================================================================================================================================================================
 
     //3. Вывести двоичное представление float, обозначив знаковый бит, поле порядка и поле мантиссы.
@@ -32,11 +36,11 @@ int main() {
     float f_zero = 0.0f;
     float f_inf = -std::numeric_limits<float>::infinity();
     
-    std::string bits_f1 = get_bits(float1);
-    std::string bits_f2 = get_bits(float2);
-    std::string bits_f_denorm = get_bits(f_denorm);
-    std::string bits_f_zero = get_bits(f_zero);
-    std::string bits_f_inf = get_bits(f_inf);
+    std::bitset<sizeof(float) * 8> bits_f1 = get_bits(float1);
+    std::bitset<sizeof(float) * 8> bits_f2 = get_bits(float2);
+    std::bitset<sizeof(float) * 8> bits_f_denorm = get_bits(f_denorm);
+    std::bitset<sizeof(float) * 8> bits_f_zero = get_bits(f_zero);
+    std::bitset<sizeof(float) * 8> bits_f_inf = get_bits(f_inf);
 
     std::cout << "Вывод float чисел в бинарном виде:\n";
     print_float_bin(bits_f1, float1);
@@ -57,15 +61,15 @@ int main() {
     double d_zero = 0.0;
     double d_inf = std::numeric_limits<double>::infinity();
     
-    std::string bits_d1 = get_bits(double1);
-    std::string bits_d2 = get_bits(double2);
-    std::string bits_d_denorm = get_bits(d_denorm);
-    std::string bits_d_zero = get_bits(d_zero);
-    std::string bits_d_inf = get_bits(d_inf);
+    std::bitset<sizeof(double) * 8> bits_d1 = get_bits(double1);
+    std::bitset<sizeof(double) * 8> bits_d2 = get_bits(double2);
+    std::bitset<sizeof(double) * 8> bits_d_denorm = get_bits(d_denorm);
+    std::bitset<sizeof(double) * 8> bits_d_zero = get_bits(d_zero);
+    std::bitset<sizeof(double) * 8> bits_d_inf = get_bits(d_inf);
 
     std::cout << "Вывод double чисел в бинарном виде:\n";
     print_double_bin(bits_d1, double1);
-    print_double_bin(bits_d2, double1);
+    print_double_bin(bits_d2, double2);
     print_double_bin(bits_d_denorm, d_denorm);
     print_double_bin(bits_d_zero, d_zero);
     print_double_bin(bits_d_inf, d_inf);
@@ -77,18 +81,25 @@ int main() {
 
     //5. Реализовать изменение произвольного бита в введённом числе (для всех типов) с использованием логических операций (&, |, ^, <<, >>).
     short showcase = 20;
-    std::string showcase_bin = get_bits(showcase);
+    std::bitset<sizeof(short) * 8> showcase_bin = get_bits(showcase);
 
     print_manips(showcase, showcase_bin);
 
 //====================================================================================================================================================================
 
     //6. Индивидуальное задание (на выбор студента). Инверсия битов. Инвертировать все биты числа.
-    float inv = 99.99f;
-    std::string inv_bits = get_bits(inv);
-    std::string inv_bits_inverted = invert_bits(inv_bits);
+    float sf_inv = 99.99f;
+    unsigned int ui_inv = 420;
 
-    print_inverted(inv, inv_bits, inv_bits_inverted);
+    std::bitset<sizeof(float) * 8> sf_inv_bits = get_bits(sf_inv);
+    std::bitset<sizeof(unsigned int) * 8> ui_inv_bits = get_bits(ui_inv);
+
+    std::bitset<sizeof(float) * 8> sf_inv_bits_inverted = invert_bits(sf_inv_bits, sf_inv);
+    std::bitset<sizeof(unsigned int) *8> ui_inv_bits_inverted = invert_bits(ui_inv_bits, ui_inv);
+
+    std::cout << "Инверсия всех значащих битов числа.\n";    
+    print_inverted(sf_inv, sf_inv_bits, sf_inv_bits_inverted);
+    print_inverted(ui_inv, ui_inv_bits, ui_inv_bits_inverted);
 
 //====================================================================================================================================================================
 
