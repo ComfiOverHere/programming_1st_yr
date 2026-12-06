@@ -22,8 +22,8 @@
 
 
 template <typename T>
-std::bitset<sizeof(T) * 8> get_bits(T num) { //переводит перему в строку битов для удобства восприятия и работы
-    std::array<unsigned char, sizeof(T)> bytes = std::bit_cast<std::array<unsigned char, sizeof(T)>> (num); //бит_каст - реинтерпретирует биты в новый тип, не меняя их
+std::bitset<sizeof(T) * 8> get_bits(const T& num) { //переводит перему в строку битов для удобства восприятия и работы
+    const std::array<unsigned char, sizeof(T)> bytes = std::bit_cast<std::array<unsigned char, sizeof(T)>> (num); //бит_каст - реинтерпретирует биты в новый тип, не меняя их
                                                                                                   //НО: НАДО, чтобы размеры типов To и From совпадали, иначе не сработает, отсюда auto
     std::bitset<sizeof(T) * 8> bits; //пос-ть битов, младший справа
     for (unsigned long long i = 0; i < sizeof(T); i++) { //темплейт, тип мб любой -> считываем по байтам
@@ -60,7 +60,7 @@ std::bitset<N> xor_bit(std::bitset<N> bits, int num, bool val) { //XOR конк�
 
 template <size_t N>
 std::bitset<N> set_bit(std::bitset<N> bits, int num) {
-    std::bitset<N> mask = std::bitset<N>(1) << num;
+    const std::bitset<N> mask = std::bitset<N>(1) << num;
     
     bits|= mask;
 
@@ -69,7 +69,7 @@ std::bitset<N> set_bit(std::bitset<N> bits, int num) {
 
 template <size_t N>
 std::bitset<N> reset_bit(std::bitset<N> bits, int num) {
-    std::bitset<N> mask = ~(std::bitset<N>(1) << num);
+    const std::bitset<N> mask = ~(std::bitset<N>(1) << num);
 
     bits&= mask;
 
@@ -87,10 +87,10 @@ std::bitset<N> toggle_bit(std::bitset<N> bits, int num) {
 
 
 template <typename T, size_t N>
-std::bitset<N> invert_bits(std::bitset<N> bits, T num) {
+std::bitset<N> invert_bits(std::bitset<N> bits, const T& num) {
     std::bitset<N> mask = ~std::bitset<N>();
 
-    if (std::is_signed_v<T>) {
+    if constexpr (std::is_signed_v<T>) {
         mask>>= 1;
     }
 
