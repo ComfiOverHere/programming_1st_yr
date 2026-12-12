@@ -60,7 +60,6 @@ inline void get_manual_array(std::vector<int>& vec) {
 }
 
 
-// Линейный поиск
 inline int linear_search(const std::vector<int>& vec, const int target) {
     for (int i = 0; i < static_cast<int>(vec.size()); i++) {
         if (vec[i] == target) {
@@ -72,7 +71,6 @@ inline int linear_search(const std::vector<int>& vec, const int target) {
 }
 
 
-// Бинарный поиск (для отсортированного вектора)
 inline int binary_search(const std::vector<int>& vec, const int target) {
     int left = 0;
     int right = static_cast<int>(vec.size()) - 1;
@@ -93,7 +91,6 @@ inline int binary_search(const std::vector<int>& vec, const int target) {
 }
 
 
-// Линейный подсчёт всех вхождений
 inline int linear_count(const std::vector<int>& vec, const int target, std::vector<int>& indices) {
     int cnt = 0;
 
@@ -108,7 +105,6 @@ inline int linear_count(const std::vector<int>& vec, const int target, std::vect
 }
 
 
-// Бинарный подсчёт всех вхождений (для отсортированного вектора)
 inline int binary_count(const std::vector<int>& vec, const int target, std::vector<int>& indices) {
     int left = 0;
     int right = static_cast<int>(vec.size()) - 1;
@@ -133,7 +129,7 @@ inline int binary_count(const std::vector<int>& vec, const int target, std::vect
         return 0;
     }
 
-    // Поиск последнего вхождения
+    //пооиск последнего вхождения - так легче
     left = first;
     right = static_cast<int>(vec.size()) - 1;
     int last = first;
@@ -152,7 +148,7 @@ inline int binary_count(const std::vector<int>& vec, const int target, std::vect
         }
     }
 
-    // Запись индексов всех вхождений
+    //запись всех индексов
     for (int i = first; i <= last; i++) {
         indices.push_back(i);
     }
@@ -161,7 +157,6 @@ inline int binary_count(const std::vector<int>& vec, const int target, std::vect
 }
 
 
-// Линейный подсчёт элементов меньше a и больше b
 inline void linear_count_ab(const std::vector<int>& vec, const int a, const int b,int& count_a, int& count_b) {
     count_a = 0;
     count_b = 0;
@@ -169,21 +164,17 @@ inline void linear_count_ab(const std::vector<int>& vec, const int a, const int 
     for (int i = 0; i < static_cast<int>(vec.size()); i++) {
         if (vec[i] < a) {
             count_a++;
-        }
-
-        if (vec[i] > b) {
+        } if (vec[i] > b) {
             count_b++;
         }
     }
 }
 
 
-// Бинарный подсчёт элементов меньше a и больше b
-// Вектор должен быть отсортирован
 inline void binary_count_ab(const std::vector<int>& vec, const int a, const int b, int& count_a, int& count_b) {
     int size = static_cast<int>(vec.size());
 
-    // Поиск первого элемента >= a
+    //поиск первого элема >= a - его идекс равен количеству
     int left = 0;
     int right = size - 1;
     int first_a = size;
@@ -201,7 +192,7 @@ inline void binary_count_ab(const std::vector<int>& vec, const int a, const int 
 
     count_a = first_a;
 
-    // Поиск первого элемента > b
+    //поиского первого элема <= b
     left = 0;
     right = size - 1;
     int first_b = size;
@@ -221,8 +212,7 @@ inline void binary_count_ab(const std::vector<int>& vec, const int a, const int 
 }
 
 
-// Поиск максимального элемента
-// Вектор должен быть непустым
+//поиск макс
 inline int find_max(const std::vector<int>& vec) {
     if (vec.empty()) {
         throw std::invalid_argument("Cannot find maximum in an empty vector");
@@ -240,8 +230,7 @@ inline int find_max(const std::vector<int>& vec) {
 }
 
 
-// Поиск минимального элемента
-// Вектор должен быть непустым
+//поиск мин
 inline int find_min(const std::vector<int>& vec) {
     if (vec.empty()) {
         throw std::invalid_argument("Cannot find minimum in an empty vector");
