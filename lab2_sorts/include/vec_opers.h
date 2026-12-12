@@ -14,7 +14,7 @@
 constexpr int N = 100;
 
 //создание случайного вектора длины N = 100
-void get_rand_array(std::vector<int>& vec) {
+inline void get_rand_array(std::vector<int>& vec) {
     std::mt19937 gen(std::random_device{}());
     std::uniform_int_distribution<> d(-99, 99);
 
@@ -28,7 +28,7 @@ void get_rand_array(std::vector<int>& vec) {
 
 
 //создание вектора вручную
-void get_manual_array(std::vector<int>& vec) {
+inline void get_manual_array(std::vector<int>& vec) {
     std::cout << "Введите элементы массива единой строкой через пробел: ";
 
     std::string str_nums;
@@ -94,7 +94,7 @@ inline int binary_search(const std::vector<int>& vec, const int target) {
 
 
 // Линейный подсчёт всех вхождений
-int linear_count(const std::vector<int>& vec, const int target, std::vector<int>& indices) {
+inline int linear_count(const std::vector<int>& vec, const int target, std::vector<int>& indices) {
     int cnt = 0;
 
     for (int i = 0; i < static_cast<int>(vec.size()); i++) {
@@ -109,7 +109,7 @@ int linear_count(const std::vector<int>& vec, const int target, std::vector<int>
 
 
 // Бинарный подсчёт всех вхождений (для отсортированного вектора)
-int binary_count(const std::vector<int>& vec, const int target, std::vector<int>& indices) {
+inline int binary_count(const std::vector<int>& vec, const int target, std::vector<int>& indices) {
     int left = 0;
     int right = static_cast<int>(vec.size()) - 1;
     int first = -1;
@@ -162,7 +162,7 @@ int binary_count(const std::vector<int>& vec, const int target, std::vector<int>
 
 
 // Линейный подсчёт элементов меньше a и больше b
-void linear_count_ab(const std::vector<int>& vec, const int a, const int b,int count_a, int count_b) {
+inline void linear_count_ab(const std::vector<int>& vec, const int a, const int b,int& count_a, int& count_b) {
     count_a = 0;
     count_b = 0;
 
@@ -180,7 +180,7 @@ void linear_count_ab(const std::vector<int>& vec, const int a, const int b,int c
 
 // Бинарный подсчёт элементов меньше a и больше b
 // Вектор должен быть отсортирован
-void binary_count_ab(const std::vector<int>& vec, const int a, const int b, int count_a, int count_b) {
+inline void binary_count_ab(const std::vector<int>& vec, const int a, const int b, int& count_a, int& count_b) {
     int size = static_cast<int>(vec.size());
 
     // Поиск первого элемента >= a

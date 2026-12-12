@@ -6,7 +6,7 @@
 
 
 //пузырёк с флагом - 0
-void bubble_sort(std::vector<int>& vec) {
+inline void bubble_sort(std::vector<int>& vec) {
     int size = static_cast<int>(vec.size());
     bool swapped = false;
 
@@ -32,7 +32,7 @@ void bubble_sort(std::vector<int>& vec) {
 
 
 //вставки - 1
-void insertion_sort(std::vector<int>& vec) {
+inline void insertion_sort(std::vector<int>& vec) {
     int size = static_cast<int>(vec.size());
 
     if (size < 2) {
@@ -54,7 +54,7 @@ void insertion_sort(std::vector<int>& vec) {
 
 
 //выбор - 2
-void selection_sort(std::vector<int>& vec) {
+inline void selection_sort(std::vector<int>& vec) {
     int size = static_cast<int>(vec.size());
 
     if (size < 2) {
@@ -78,7 +78,7 @@ void selection_sort(std::vector<int>& vec) {
 
 
 //хотел сделать круче, но упёрся в математичсекое доказательство и нестоящие того расходы. мир скучен
-void comb_shaker_sort(std::vector<int>& vec) {
+inline void comb_shaker_sort(std::vector<int>& vec) {
     int size = static_cast<int>(vec.size());
 
     if (size < 2) {
@@ -140,7 +140,7 @@ void comb_shaker_sort(std::vector<int>& vec) {
 
 
 //гном - 4
-void gnome_sort(std::vector<int>& vec) {
+inline void gnome_sort(std::vector<int>& vec) {
     int size = static_cast<int>(vec.size());
     int i = 1;
 
@@ -160,7 +160,7 @@ void gnome_sort(std::vector<int>& vec) {
 
 
 //флип для панкейка
-void flip(std::vector<int>& vec, int pos) {
+inline void flip(std::vector<int>& vec, int pos) {
     int left = 0;
 
     while (left < pos) {
@@ -169,7 +169,7 @@ void flip(std::vector<int>& vec, int pos) {
         pos--;
     }
 } //индекс макс элема в несорт части массива
-int find_max_pos(const std::vector<int>& vec, int last) {
+inline int find_max_pos(const std::vector<int>& vec, int last) {
     int max_pos = 0;
 
     for (int i = 1; i < last; i++) {
@@ -180,7 +180,7 @@ int find_max_pos(const std::vector<int>& vec, int last) {
 
     return max_pos;
 } //сами панкейки - 5
-void pancake_sort(std::vector<int>& vec) {
+inline void pancake_sort(std::vector<int>& vec) {
     int size = static_cast<int>(vec.size());
 
     if (size < 2) {
@@ -199,7 +199,7 @@ void pancake_sort(std::vector<int>& vec) {
 
 
 //чёт-нечёт - 6
-void oddEven_sort(std::vector<int>& vec) {
+inline void oddEven_sort(std::vector<int>& vec) {
     int size = static_cast<int>(vec.size());
     bool swapped = true;
 
@@ -229,7 +229,7 @@ void oddEven_sort(std::vector<int>& vec) {
 
 
 //разбиение хоара через медиану из трёх cuz i love coding
-int partition_hoare(std::vector<int>& vec, int first, int last) {
+inline int partition_hoare(std::vector<int>& vec, int first, int last) {
     int mid = first + (last - first) / 2;
 
     //сортировка этих 3, сразу легче
@@ -261,7 +261,7 @@ int partition_hoare(std::vector<int>& vec, int first, int last) {
         j--;
     }
 } //сам квиксорт - 7
-void quicksort(std::vector<int>& vec, int first, int last) {
+inline void quicksort(std::vector<int>& vec, int first, int last) {
     if (first < last) {
         int pivot = partition_hoare(vec, first, last);
 

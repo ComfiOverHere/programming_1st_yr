@@ -8,7 +8,7 @@
 
 constexpr int REPETITIONS = 10000;
 
-void bubble_time(std::vector<int> vec) {
+inline void bubble_time(std::vector<int> vec) {
     auto t1 = std::chrono::steady_clock::now();
     
     bubble_sort(vec);
@@ -18,7 +18,7 @@ void bubble_time(std::vector<int> vec) {
 
     std::cout << "0) Bubble Sort: " << us << std::endl;
 }
-void insertion_time(std::vector<int> vec) {
+inline void insertion_time(std::vector<int> vec) {
     auto t1 = std::chrono::steady_clock::now();
 
     insertion_sort(vec);
@@ -28,7 +28,7 @@ void insertion_time(std::vector<int> vec) {
 
     std::cout << "1) Insertion Sort: " << us << std::endl;
 }
-void selection_time(std::vector<int> vec) {
+inline void selection_time(std::vector<int> vec) {
     auto t1 = std::chrono::steady_clock::now();
 
     selection_sort(vec);
@@ -38,7 +38,7 @@ void selection_time(std::vector<int> vec) {
 
     std::cout << "2) Selection Sort: " << us << std::endl;
 }
-void comb_shaker_time(std::vector<int> vec) {
+inline void comb_shaker_time(std::vector<int> vec) {
     auto t1 = std::chrono::steady_clock::now();
 
     comb_shaker_sort(vec);
@@ -48,7 +48,7 @@ void comb_shaker_time(std::vector<int> vec) {
 
     std::cout << "3) Comb Shaker Sort: " << us << std::endl;
 }
-void gnome_time(std::vector<int> vec) {
+inline void gnome_time(std::vector<int> vec) {
     auto t1 = std::chrono::steady_clock::now();
 
     gnome_sort(vec);
@@ -58,7 +58,7 @@ void gnome_time(std::vector<int> vec) {
 
     std::cout << "4) Gnome Sort: " << us << std::endl;
 }
-void pancake_time(std::vector<int> vec) {
+inline void pancake_time(std::vector<int> vec) {
     auto t1 = std::chrono::steady_clock::now();
 
     pancake_sort(vec);
@@ -68,7 +68,7 @@ void pancake_time(std::vector<int> vec) {
 
     std::cout << "5) Pancake Sort: " << us << std::endl;
 }
-void oddEven_time(std::vector<int> vec) {
+inline void oddEven_time(std::vector<int> vec) {
     auto t1 = std::chrono::steady_clock::now();
 
     oddEven_sort(vec);
@@ -78,7 +78,7 @@ void oddEven_time(std::vector<int> vec) {
 
     std::cout << "6) Odd-even Sort: " << us << std::endl;
 }
-void quicksort_time(std::vector<int> vec) {
+inline void quicksort_time(std::vector<int> vec) {
     auto t1 = std::chrono::steady_clock::now();
 
     quicksort(vec, 0, vec.size() - 1);
@@ -90,7 +90,7 @@ void quicksort_time(std::vector<int> vec) {
 }
 
 
-void sorts_times(std::vector<int> vec) {
+inline void sorts_times(std::vector<int> vec) {
     bubble_time(vec);
     insertion_time(vec);
     selection_time(vec);
@@ -102,7 +102,7 @@ void sorts_times(std::vector<int> vec) {
 }
 
 
-void max_search_time_unsr(std::vector<int> vec) {
+inline void max_search_time_unsr(std::vector<int> vec) {
     int max;
     auto t1 = std::chrono::steady_clock::now();
 
@@ -115,7 +115,7 @@ void max_search_time_unsr(std::vector<int> vec) {
 
     std::cout << "Max search: " << us << ", repetitions = " << REPETITIONS << ", max = " << max << std::endl;
 }
-void min_search_time_unsr(std::vector<int> vec) {
+inline void min_search_time_unsr(std::vector<int> vec) {
     int min;
 
     auto t1 = std::chrono::steady_clock::now();
@@ -129,7 +129,7 @@ void min_search_time_unsr(std::vector<int> vec) {
 
     std::cout << "Min search: " << us << ", repetitions = " << REPETITIONS << ", min = " << min << std::endl;
 }
-void max_search_time_sr(std::vector<int> vec) {
+inline void max_search_time_sr(std::vector<int> vec) {
     int max;
     int last = vec.size() - 1;
 
@@ -144,7 +144,7 @@ void max_search_time_sr(std::vector<int> vec) {
 
     std::cout << "Max search: " << us << ", repetitions = " << REPETITIONS << ", max = " << max << std::endl;
 }
-void min_search_time_sr(std::vector<int> vec) {
+inline void min_search_time_sr(std::vector<int> vec) {
     int min;
 
     auto t1 = std::chrono::steady_clock::now();

@@ -135,6 +135,12 @@ int main() {
             }
 
             case 3: {
+                if (vec_cur.empty()) {
+                    std::cout << "\nРазмер массива слишком мал для выполнения операции\n";
+
+                    break;
+                }
+
                 std::cout << "Несортированный массив: \n";
                 max_search_time_unsr(vec_orig);
                 min_search_time_unsr(vec_orig);
@@ -156,7 +162,7 @@ int main() {
 
             case 4: {
                 if (vec_orig.size() < 2) {
-                    std::cout << "Массив уже отсортирован\n";
+                    std::cout << "\nРазмер массива слишком мал для выполнения операции\n";
 
                     break;
                 }
@@ -164,7 +170,8 @@ int main() {
                 //несорт линейный
                 indicies.clear();
 
-                int median = static_cast<int>((find_max(vec_orig) + find_min(vec_orig)))/ 2;
+                int sum = static_cast<int>((find_max(vec_orig) + find_min(vec_orig)));
+                int median = sum / 2 + sum % 2;
     
                 auto t1 = std::chrono::steady_clock::now();
 
@@ -190,7 +197,8 @@ int main() {
                 //сорт линейный
                 indicies.clear();
 
-                median = static_cast<int>((vec_sorted[0] + vec_sorted[vec_sorted.size() - 1]) / 2);
+                sum = static_cast<int>(vec_sorted[0] + vec_sorted[vec_sorted.size() - 1]);
+                median = sum / 2 + sum % 2;
     
                 t1 = std::chrono::steady_clock::now();
 
@@ -222,6 +230,12 @@ int main() {
             }
 
             case 5: {
+                if (vec_cur.empty()) {
+                    std::cout << "\nРазмер массива слишком мал для выполнения операции\n";
+
+                    break;
+                }
+                
                 int a, b;
                 std::cout << "Введите числа a и b через пробел: ";
 
@@ -268,10 +282,16 @@ int main() {
             }
 
             case 6: {
+                if (vec_cur.empty()) {
+                    std::cout << "\nРазмер массива слишком мал для выполнения операции\n";
+
+                    break;
+                }
+
                 int x;
                 int ind;
+                
                 std::cout << "Введите искомое значение: ";
-
                 if (!(std::cin >> x)) {
                     std::cout << "\nОшибка ввода: неверный ввод\n";
                     std::cin.clear();
@@ -279,12 +299,12 @@ int main() {
 
                     break;
                 } else if (auto_made && (x > 99 || x < -99)) {
-                    std::cout << "\nОшибка ввода: данные выходят за допустимы диапазон\n";
+                    std::cout << "\nОшибка ввода: данные выходят за допустимый диапазон\n";
                     std::cin.clear();
                     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
                     break;
-                } else if (!auto_made && vec_cur.size() < 1) {
+                } else if (vec_cur.size() < 1) {
                     std::cout << "\nРазмер массива слишком мал для выполнения операции\n";
                     std::cin.clear();
                     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -331,14 +351,17 @@ int main() {
 
             case 7: {
                 int i1, i2;
-                
+
                 if (vec_cur.size() < 2) {
                     std::cout << "\nРазмер массива слишком мал для выполнения операции\n";
                     std::cin.clear();
                     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
                     break;
-                } else if (!(std::cin >> i1 >> i2)) {
+                } 
+                
+                std::cout << "Введите индексы элементов для обмена: ";
+                if (!(std::cin >> i1 >> i2)) {
                     std::cout << "\nОшибка ввода: неверный ввод\n";
                     std::cin.clear();
                     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -354,14 +377,14 @@ int main() {
 
                 auto t1 = std::chrono::steady_clock::now();
 
-                for (int i = 0; i < REPETITIONS; i++) {
+                for (int i = 0; i < REPETITIONS + 1; i++) {
                     my_swap(vec_cur, i1, i2);
                 }
 
                 auto t2 = std::chrono::steady_clock::now();
                 auto us = std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
 
-                std::cout << "Обмен элементов с индексами " << i1 << " и " << i2 << ", время = " << us << ", повторения = " << REPETITIONS << std::endl << std::endl;
+                std::cout << "Обмен элементов с индексами " << i1 << " и " << i2 << ", время = " << us << ", повторения = 10001\n\n";
 
                 break;
             }
